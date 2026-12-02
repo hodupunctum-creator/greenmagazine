@@ -110,7 +110,7 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
-<div class="top"><b>그린매거진</b><i></i><span>취향저격 딸기 품종 테스트</span><a href="index.html">웹진 홈 ›</a></div>
+<div class="top"><b>그린매거진</b><i></i><span>취향저격 딸기 품종 테스트</span></div>
 
 <section class="scr on" id="start">
   <div class="deco" id="dStart"></div>
@@ -246,7 +246,7 @@ const drawRadar=(sc,win)=>{
 const renderRes=()=>{
   const sc=score(),n=winner(sc),d=V[n];
   const rest=ORDER.filter(v=>v!==n).sort((a,b)=>sc[b]/MAX[b]-sc[a]/MAX[a]);
-  $('rc').innerHTML=`<div class="ban"><img src="img/v/${IMG[n]}_w.jpg" alt="${n} 딸기"></div><div class="rb"><p class="rk">나와 꼭 맞는 우리 딸기는</p><h2 class="rn"><span>${n}</span>${n===A?'<em class="rda">농촌진흥청 개발</em>':''}</h2><span class="org">${d[0]}</span><p class="rd">${d[1]}</p><div class="tip"><b>이렇게 즐겨요</b>${d[2]}</div><p class="second">아깝게 2위는 <b>${rest[0]}</b>, 3위는 <b>${rest[1]}</b>예요.</p><div class="acts"><button type="button" class="btn dk" id="againBtn">다시 하기</button><button type="button" class="btn" id="copyBtn">결과 복사하기</button><a class="btn" href="index.html#test">웹진으로 돌아가기</a></div></div>`;
+  $('rc').innerHTML=`<div class="ban"><img src="img/v/${IMG[n]}_w.jpg" alt="${n} 딸기"></div><div class="rb"><p class="rk">나와 꼭 맞는 우리 딸기는</p><h2 class="rn"><span>${n}</span>${n===A?'<em class="rda">농촌진흥청 개발</em>':''}</h2><span class="org">${d[0]}</span><p class="rd">${d[1]}</p><div class="tip"><b>이렇게 즐겨요</b>${d[2]}</div><p class="second">아깝게 2위는 <b>${rest[0]}</b>, 3위는 <b>${rest[1]}</b>예요.</p><div class="acts"><button type="button" class="btn dk" id="againBtn">다시 하기</button><button type="button" class="btn" id="copyBtn">결과 복사하기</button></div></div>`;
   $('mapP').textContent=`여섯 가지 질문에 답한 내 취향을 그려 봤어요. 가장 크게 뻗은 쪽이 ‘${n}’이에요.`;
   $('vl').innerHTML=ORDER.map(v=>`<div class="${v===n?'me':''}"><img src="img/v/${IMG[v]}.jpg" alt="">${v}<small>${Math.round(sc[v]/MAX[v]*100)}% 일치</small></div>`).join('');
   show('res');drawRadar(sc,n);

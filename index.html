@@ -3,338 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>그린매거진 2027년 2월호</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+<title>취향저격 딸기 품종 테스트</title>
 <style>
-/* VOICE public-institution webzine, warm and bright, same rhythm as the HRDK main draft
-   IDEA a printed magazine's contents spread brought to the web: full-screen film cover, then sections as spreads
-   PICTURE hero: YouTube bee footage 0:39~1:23 looped; where YouTube can't load, a drawn honeycomb with flying bees
-   COLOUR deep leaf green, honey amber, strawberry red; sections alternate white, pale leaf, a green gradient band
-   TYPE Outfit 800/900 for English heads + Noto Sans KR
-   LAYOUT header with three sections and utility buttons; centred hero; 3 tall cards; phone-mockup feature; 2-col staggered cards; gradient band; event banners; footer */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1913);--ink:light-dark(#15241c,#e8f1eb);--soft:light-dark(#5d6d64,#a7b9ad);--leaf:#0f4a33;--leaf2:#1f7a50;--honey:#f2b632;--berry:#e0393e;--pale:light-dark(#eef4ef,#132219);--line:light-dark(#dbe5dd,#25392e);--fs:16px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root.big{--fs:19px}
+/* VOICE flat, quiet quiz app like the "서학개미 성향 테스트" reference
+   IDEA a glass of strawberry milk: berry photos on soft pink, one strawberry-red accent
+   PICTURE start: six variety photos around a big white title; result: the variety photo banner and a hexagon taste map
+   COLOUR strawberry-milk pink ground, white option pills, strawberry red accent only
+   TYPE Noto Sans KR (self-hosted subset) 400/700/900 only
+   LAYOUT start full width with photos at both sides; questions one centred column with the reference's pills and bottom bar; result two columns, stacking on phones */
+@font-face{font-family:BSans;font-weight:400 500;src:url(fonts/sans-400.woff) format("woff");font-display:swap}
+@font-face{font-family:BSans;font-weight:600 800;src:url(fonts/sans-700.woff) format("woff");font-display:swap}
+@font-face{font-family:BSans;font-weight:900;src:url(fonts/sans-900.woff) format("woff");font-display:swap}
+:root{color-scheme:light;--bg:#fde9ed;--panel:#fff;--panel2:#fbdce2;--ink:#2b1a1e;--soft:#8c6c73;--pill:#fff;--pillink:#5b464b;--red:#e5383f;--line:#f4cfd7}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.6 BSans,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
 button{font-family:inherit}
-.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
-header{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px max(4vw,16px);color:#fff;transition:background .3s,color .3s}
-header.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
-.logo{font-weight:900;font-size:21px;letter-spacing:-.03em;white-space:nowrap}
-.logo span{color:var(--honey)}
-nav{display:flex;gap:clamp(8px,3vw,48px)}
-nav a{padding:10px 6px;font:700 16px Outfit,"Noto Sans KR",sans-serif;white-space:nowrap}
-nav a:hover{color:var(--honey)}
-.util{justify-self:end;display:flex;gap:8px;align-items:center}
-.util a,.util button{min-height:36px;padding:0 12px;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;font-size:13px;font-weight:500;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
-.util .ic{border:0;width:40px;padding:0;justify-content:center;font-weight:900;font-size:16px}
-.util .ic svg{width:20px;height:20px}
-.hero{position:relative;height:min(100svh,960px);min-height:560px;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:#1a1712 url(img/hero_poster.jpg) center/cover no-repeat}
-.ytw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.ytw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ytw iframe,.ytw>div{position:absolute;top:50%;left:50%;width:max(100%,177.78svh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,20,13,.35),rgba(5,20,13,.6))}
-.htxt{position:relative;z-index:2;padding:0 16px}
-.htxt .k{margin:0;font-size:clamp(26px,4.4vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
-.htxt h1{margin:.08em 0 0;font:900 clamp(54px,10vw,128px)/1 Outfit,sans-serif;letter-spacing:-.035em}
-.htxt h1 b{font-weight:900;color:transparent;-webkit-text-stroke:2px #fff}
-.htxt .hash{margin:22px 0 0;font-size:clamp(17px,2vw,22px);font-weight:700}
-.issue{position:absolute;z-index:2;bottom:34px;left:50%;transform:translateX(-50%);font-size:15px;font-weight:500;white-space:nowrap}
-.pause{position:absolute;z-index:2;right:max(4vw,16px);bottom:26px;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(0,0,0,.25);color:#fff;font-size:13px;cursor:pointer}
-.sh{text-align:center;margin:0 0 36px;font:800 clamp(32px,4.4vw,48px)/1.1 Outfit,"Noto Sans KR",sans-serif;letter-spacing:-.03em}
-.sh em{font-style:normal;color:var(--leaf2)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid currentColor;opacity:.9}
-.pill{display:inline-block;align-self:start;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;background:#fff;color:var(--leaf)}
-.tall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.tc{position:relative;aspect-ratio:3/4.2;border-radius:4px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;gap:8px;transition:transform .25s}
-.tc:hover,.tc:focus-visible{transform:translateY(-6px);outline:none}
-.tc>svg{position:absolute;inset:0;width:100%;height:100%}
-.tc::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-.tc>*:not(svg){position:relative;z-index:1}
-.tc h3{margin:0;font-size:clamp(19px,1.8vw,22px);line-height:1.38;letter-spacing:-.02em}
-.feat{background:var(--pale);padding-block:0}
-.fw{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.phone{margin-top:40px;margin-bottom:-1px;border:10px solid #1b1b1b;border-bottom:0;border-radius:40px 40px 0 0;background:#fff7e6;color:#2b2016;padding:22px 16px 18px;min-height:420px;position:relative}
-.phone::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:18px;margin-left:-42px;border-radius:12px;background:#1b1b1b}
-.phone h4{margin:14px 0 4px;font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--berry)}
-.phone .sub{margin:0 0 12px;font-size:13px}
-.qn{font-size:13px;font-weight:700;margin:10px 0 6px}
-.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ops button{min-height:52px;padding:6px;border-radius:10px;border:1.5px solid #e5c98a;background:#fff;color:#2b2016;font-size:12.5px;line-height:1.3;cursor:pointer}
-.ops button b{display:block;color:var(--berry);font:800 13px Outfit,sans-serif}
-.ops button[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
-.ops button[aria-pressed=true] b{color:#fff}
-.ops button:focus-visible{outline:3px solid var(--leaf2);outline-offset:1px}
-.phone{display:block;text-align:center;text-decoration:none;overflow:hidden;background:#fde9ed;color:#2b1a1e;font-family:inherit}
-.phone>*{position:relative;z-index:1}
-.phone .pdeco{position:absolute;inset:0;z-index:0;pointer-events:none}
-.pdeco span{position:absolute;width:var(--s);height:var(--s);transform:rotate(var(--r,0deg))}
-.pdeco svg{display:block;width:100%;height:100%;overflow:visible}
-.pbd{display:inline-block;margin-top:26px;padding:3px 10px;border-radius:3px;background:#e5383f;color:#fff;font-size:12px;font-weight:800}
-.pt1{margin:8px 0 0;font-size:30px;font-weight:900;letter-spacing:-.05em;line-height:1.12}
-.phone .sub{margin:8px 0 14px;font-size:12.5px;font-weight:700}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:0 4px 16px}
-.pgrid figure{margin:0}
-.pgrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:3px solid #fff}
-.pgrid figcaption{margin-top:5px}
-.pgrid figcaption b{display:inline-block;padding:0 6px;border-radius:2px;background:#e5383f;color:#fff;font-size:11.5px;font-weight:800;line-height:1.6}
-.pgo{display:block;margin:0 auto;width:88%;padding:11px;border-radius:10px;background:#e5383f;color:#fff;font-weight:800}
-.phone:hover .pgo{filter:brightness(1.08)}
-.feat{background:light-dark(#fde9ed,#26161a);position:relative;overflow:hidden}
-.feat .fdeco{position:absolute;inset:0;pointer-events:none}
-.feat .fw{position:relative;z-index:1}
-.ft .pill{background:#e5383f!important;color:#fff!important}
-.fd{margin:16px 0 18px;color:var(--soft);max-width:460px}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:#e5383f;color:#fff;font-weight:700}
-.cta:hover{filter:brightness(1.08)}
-.ft h2{margin:14px 0 10px;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.03em}
-.ft .tags{color:var(--soft)}
-.res{margin-top:22px;border-radius:16px;background:var(--berry);color:#fff;padding:20px 22px;max-width:520px}
-.res .code{display:flex;gap:6px;margin-bottom:8px}
-.res .code span{width:40px;height:46px;border-radius:8px;background:rgba(255,255,255,.2);display:grid;place-items:center;font:800 22px Outfit,sans-serif}
-.res h3{margin:0;font-size:28px;letter-spacing:-.03em}
-.res .o{font-size:13px;opacity:.85}
-.res p{margin:6px 0 0;font-size:15px}
-.res .t{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.16);font-size:15px}
-.res .t b{display:block;font-size:12px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;align-items:start}
-.two .c:nth-child(even){margin-top:56px}
-.c{display:flex;flex-direction:column;gap:8px}
-.c .im{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;transition:transform .25s}
-.c:hover .im{transform:translateY(-5px)}
-.c .im svg{position:absolute;inset:0;width:100%;height:100%}
-.c .pill{background:var(--pale);color:var(--leaf2);margin-top:6px}
-.c h3{margin:0;font-size:20px;line-height:1.4;letter-spacing:-.02em}
-.c p{margin:0;color:var(--soft);font-size:14.5px}
-.live{background:linear-gradient(135deg,#1f7a50,#4bb58a 60%,#9bd9a8);color:#fff}
-.live .sh em{color:#fff4cf}
-.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.box{background:light-dark(#f2fbf4,#16261d);color:var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .25s}
-.box:hover{transform:translateY(-5px)}
-.box .im{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden}
-.box .im svg{position:absolute;inset:0;width:100%;height:100%}
-.box .pill{background:var(--leaf);color:#fff}
-.box h3{margin:0;font-size:18px;line-height:1.45;letter-spacing:-.02em}
-.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.bn{position:relative;border-radius:6px;overflow:hidden;min-height:150px;padding:40px 130px 22px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.bn .pill{background:#1b2b4a;color:#fff;font-size:11px;position:absolute;top:10px;left:10px}
-.bn strong{font-size:clamp(20px,2.4vw,26px);line-height:1.3;letter-spacing:-.03em;font-weight:900}
-.bn small{font-size:14px}
-.bn svg{position:absolute;right:16px;bottom:12px;width:110px;height:110px}
-footer{border-top:1px solid var(--line);padding:28px max(5vw,16px) 40px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
-footer .fl{font-size:13px;color:var(--soft)}
-footer .fl b{display:block;font-size:18px;color:var(--leaf2);margin-bottom:4px}
-.sn{display:flex;gap:8px}
-.sn a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px Outfit,sans-serif}
-.note{font-size:12.5px;color:var(--soft);text-align:center;margin:24px 0 0}
-@media(max-width:900px){header{grid-template-columns:1fr auto}nav{display:none}.tall,.boxes{grid-template-columns:minmax(0,1fr)}.tc{aspect-ratio:16/11}.fw{grid-template-columns:minmax(0,1fr)}.phone{max-width:360px;margin-inline:auto;order:2}.ft{padding-top:40px}}
-@media(max-width:600px){.util a{display:none}.two,.ev{grid-template-columns:minmax(0,1fr)}.two .c:nth-child(even){margin-top:0}.pause{bottom:70px}}
-/* mobile menu + mobile layout */
-.mb,.util .mb{display:none}
-.mnav{position:fixed;inset:0;z-index:40;background:var(--leaf);color:#fff;padding:14px max(4vw,16px) 32px;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s}
-.mnav.open{transform:none;visibility:visible}
-.mnav .mtop{display:flex;align-items:center;justify-content:space-between;min-height:44px}
-.mnav .x{width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
-.mnav .ml{display:flex;flex-direction:column;margin-top:28px}
-.mnav .ml a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18);font:800 26px Outfit,"Noto Sans KR",sans-serif;letter-spacing:-.02em}
-.mnav .ml a small{display:block;font:500 13px "Noto Sans KR",sans-serif;opacity:.7;letter-spacing:0}
-.mnav .ml a.hot{color:#ffd9de}
-.mnav .mb2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-.mnav .mb2 a{display:grid;place-items:center;min-height:50px;border:1px solid rgba(255,255,255,.6);border-radius:10px;font-weight:700}
-.mnav .mb2 a.on{background:#fff;color:var(--leaf);border-color:#fff}
-.swipe-hint{display:none}
-@media(max-width:900px){
- .mb,.util .mb{display:inline-flex}
- .util .mb{border:0;width:44px;padding:0;justify-content:center}
- .util .mb svg{width:24px;height:24px}
-}
-@media(max-width:600px){
- .htxt h1{font-size:12vw}
- .htxt .k{font-size:24px}
- .htxt .hash{font-size:15px;margin-top:16px}
- .pause{right:50%;transform:translateX(50%);bottom:76px;min-height:36px;font-size:12px}
- .issue{bottom:30px;font-size:14px}
- .swipe-hint{display:block;margin:-22px 0 14px;text-align:center;font-size:13px;color:var(--soft)}
- .live .swipe-hint{color:rgba(255,255,255,.85)}
- .tall,.two,.boxes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 12px;scrollbar-width:none}
- .tall::-webkit-scrollbar,.two::-webkit-scrollbar,.boxes::-webkit-scrollbar{display:none}
- .tall .tc,.two .c,.boxes .box{flex:0 0 78%;scroll-snap-align:start}
- .two .c:nth-child(even){margin-top:0}
- .c h3{font-size:17px}
- .box h3{font-size:16px}
- .tc{aspect-ratio:3/3.9}
- .tall .tc{flex-basis:62%}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.bee{animation:fly 18s linear infinite}
-.paused .bee{animation-play-state:paused}
-@keyframes fly{to{offset-distance:100%}}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:48px;padding:0 max(4vw,16px);background:var(--bg);border-bottom:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:700}
+.top i{width:1px;height:12px;background:var(--line)}
+.top span{font-weight:500;color:var(--soft)}
+.top a{margin-left:auto;text-decoration:none;color:var(--soft);font-weight:500}
+.top a:hover{color:var(--ink)}
+.scr:not(.on){display:none!important}
+.badge,.qn{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:4px}
+/* start */
+#start{position:relative;min-height:max(calc(100svh - 48px),760px);display:grid;place-items:center;padding:56px 16px 64px;overflow:hidden}
+.col{position:relative;z-index:2;width:min(100%,560px);text-align:center}
+.badge{padding:6px 16px;font-size:clamp(16px,1.8vw,20px);letter-spacing:.01em}
+.t1{margin:18px 0 0;font:900 clamp(48px,6.6vw,84px)/1.1 BSans,sans-serif;letter-spacing:-.045em}
+.lead{margin:22px 0 6px;font-size:clamp(18px,2vw,22px);font-weight:700}
+.desc{margin:0 0 34px;color:var(--soft);font-size:15px}
+.go{display:block;width:min(100%,420px);margin:0 auto;min-height:62px;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:20px;font-weight:800;cursor:pointer;transition:filter .15s}
+.go:hover{filter:brightness(1.08)}
+.chip{display:block;margin-top:14px;font-size:13px;color:var(--soft)}
+.pics{position:absolute;top:0;bottom:0;left:50%;width:min(100%,1100px);transform:translateX(-50%);z-index:1;pointer-events:none}
+.p{position:absolute;margin:0;width:var(--w,170px);transform:rotate(var(--r,0deg))}
+.p img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:4px solid #fff}
+.p figcaption{margin-top:10px;text-align:center}
+.tag{font-size:17px;font-weight:800;padding:1px 8px;background:var(--red);color:#fff;border-radius:3px}
+/* quiz */
+#quiz{min-height:calc(100svh - 48px);padding:clamp(40px,8vh,80px) 16px 48px}
+.qw{width:min(100%,560px);margin:0 auto;text-align:center}
+.qn{padding:7px 18px;font-size:17px}
+.qt{margin:22px 0 32px;font-size:clamp(21px,2.8vw,25px);line-height:1.5;font-weight:800;text-wrap:balance}
+.opts{display:grid;gap:10px;text-align:left}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 18px;border:2px solid transparent;border-radius:10px;background:var(--pill);color:var(--pillink);font-size:16px;font-weight:700;cursor:pointer;text-align:left;transition:background .15s,color .15s}
+.opt:hover{color:var(--ink);border-color:#f2b9c3}
+.opt .ck{flex:none;width:24px;height:24px;border-radius:50%;background:#f0d9de;display:grid;place-items:center}
+.opt .ck svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none}
+.opt.sel{color:var(--ink);border-color:var(--red)}
+.opt.sel .ck{background:var(--red)}
+.nav{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;margin-top:40px}
+.nb{min-height:52px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-size:22px;font-weight:700;cursor:pointer}
+.nb:hover{background:var(--panel2)}
+.bar{position:relative;display:grid;place-items:center;min-height:52px;border-radius:10px;background:#fff;overflow:hidden;font-size:15px;font-weight:700}
+.bar i{position:absolute;inset:0 auto 0 0;background:#f7c5ce;transition:width .3s}
+.bar span{position:relative}
+.go:focus-visible,.opt:focus-visible,.nb:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* result */
+#res{padding:clamp(28px,5vh,56px) 16px 64px}
+.rw{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--panel);border-radius:16px;overflow:hidden}
+.ban{background:var(--panel2)}
+.ban img{display:block;width:100%;height:auto}
+.rb{padding:24px 24px 26px}
+.rk{margin:0;font-size:14px;color:var(--soft);font-weight:700}
+.rn{margin:6px 0 0;font-size:clamp(40px,5.4vw,54px);line-height:1.2;font-weight:900;letter-spacing:-.04em}
+.rn span{padding:0 .12em;background:linear-gradient(transparent 58%,#f9b8c3 58%,#f9b8c3 92%,transparent 92%)}
+.rda{display:inline-block;margin-left:10px;vertical-align:middle;padding:3px 10px;border-radius:4px;background:var(--panel2);color:var(--red);font-size:12px;font-weight:700;font-style:normal;letter-spacing:0}
+.org{display:block;margin:4px 0 14px;font-size:14px;color:var(--soft)}
+.rd{margin:0 0 16px;font-size:16px}
+.tip{background:var(--bg);padding:14px 16px;border-radius:10px}
+.tip b{display:block;font-size:13px;color:var(--red)}
+.second{margin:16px 0 0;font-size:14px;color:var(--soft)}
+.second b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.btn{min-height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--panel2);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:#f7c9d2}
+.btn.dk{background:var(--red);color:#fff}
+.map{background:var(--panel);border-radius:16px;padding:20px 22px 10px}
+.map h3{margin:0;font-size:19px;font-weight:800}
+.map p{margin:4px 0 0;font-size:14px;color:var(--soft);text-wrap:pretty}
+.fig{position:relative;aspect-ratio:1/.9}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:700 14px BSans,sans-serif}
+.vl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.vl div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:12px;background:var(--panel);font-size:15px;font-weight:700;text-align:center;border:2px solid transparent}
+.vl img{width:52px;height:52px;border-radius:50%;object-fit:cover;margin-bottom:2px}
+.vl small{font-size:12px;color:var(--soft);font-weight:500}
+.vl div.me{border-color:var(--red)}
+.credit{margin:14px 0 0;font-size:12px;color:var(--soft)}
+@media(max-width:1000px){.p{--w:130px!important}}
+@media(max-width:820px){.desc br{display:none}#start{display:block;padding-top:40px}.pics{position:static;transform:none;width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;max-width:460px;margin:36px auto 0;pointer-events:auto}.p{position:static;width:auto;transform:none}.tag{font-size:15px}.col{margin:0 auto}.rw{grid-template-columns:minmax(0,1fr)}}
+/* deco shapes */
+#quiz,#res{position:relative;overflow:hidden}
+.qw,.rw{position:relative;z-index:2}
+.deco{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sh{position:absolute;width:var(--s);height:var(--s);transform:rotate(var(--r,0deg))}
+.sh svg{display:block;width:100%;height:100%;overflow:visible}
+.sh.spin svg{animation:spin 40s linear infinite}
+.sh.bob svg{animation:bob 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+@media(max-width:820px){.sh{--s:calc(var(--sm,.6)*var(--s0))!important}.sh.dh{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header id="hd">
-  <a class="logo" href="#hero">그린<span>매거진</span></a>
-  <nav aria-label="섹션">
-    <a href="#feel">Feel the Green</a><a href="#enjoy">Enjoy the Green</a><a href="#live">Live the Green</a>
-  </nav>
-  <div class="util">
-    <a href="#ev">구독신청</a><a href="#ev">지난호보기</a>
-    <button type="button" class="ic" id="bigBtn" aria-pressed="false" title="큰글씨 모드">가<small style="font-size:11px">가</small></button>
-    <button type="button" class="ic" id="darkBtn" aria-pressed="false" title="다크모드"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
-    <button type="button" class="mb" id="mBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-  </div>
-</header>
-<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="메뉴">
-  <div class="mtop"><a class="logo" href="#hero">그린<span>매거진</span></a><button type="button" class="x" id="mClose" aria-label="메뉴 닫기">×</button></div>
-  <div class="ml">
-    <a href="#feel">Feel the Green<small>기술 직감 · 농가 체감 · 식탁 실감</small></a>
-    <a href="#enjoy">Enjoy the Green<small>그 맛의 비하인드 · 트렌드×그린 · 숨은 농업과학 찾기</small></a>
-    <a href="#live">Live the Green<small>치유농장 · 귀농귀촌 · 그린 팩트체크</small></a>
-    <a href="test.html" class="hot">취향저격 딸기 품종 테스트<small>여섯 가지 질문으로 찾는 나의 딸기</small></a>
-  </div>
-  <div class="mb2"><a href="#ev" class="on">구독신청</a><a href="#ev">지난호보기</a></div>
-</div>
+<div class="top"><b>그린매거진</b><i></i><span>취향저격 딸기 품종 테스트</span></div>
 
-<section class="hero" id="hero">
-  <div class="ytw" aria-hidden="true"><video id="hv" src="hero.mp4" poster="img/hero_poster.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-  <div class="htxt">
-    <p class="k">당신 곁에 언제나</p>
-    <h1>Feel the <b>Green</b></h1>
-    <p class="hash">#꿀벌을 지키는 AI ‘비전(BeeSion)’</p>
+<section class="scr on" id="start">
+  <div class="deco" id="dStart"></div>
+  <div class="col">
+    <span class="badge">Berry Code</span>
+    <h1 class="t1">취향저격<br>딸기 품종<br>테스트</h1>
+    <p class="lead">나랑 딱 맞는 우리 딸기, 어떤 품종일까?</p>
+    <p class="desc">맛과 식감, 먹는 순간과 먹는 법까지 여섯 가지 질문으로 <br>그린매거진이 나와 꼭 맞는 우리 딸기를 찾아 드려요.</p>
+    <button type="button" class="go" id="goBtn">시작하기</button>
+    <span class="chip">1분이면 끝나요!</span>
   </div>
-  <span class="issue">2027년 2월호</span>
-  <button type="button" class="pause" id="pauseBtn">Ⅱ 영상 일시정지</button>
+  <div class="pics" id="pics"></div>
 </section>
 
-<section class="band" id="feel"><div class="wrap">
-  <h2 class="sh"><em>Feel</em> the Green</h2>
-  <p class="swipe-hint">옆으로 넘겨 보세요 →</p>
-  <div class="tall" id="tall"></div>
-</div></section>
-
-<section class="feat" id="test"><div class="fdeco" id="fdeco"></div><div class="fw band" style="padding-block:0">
-  <a class="phone" href="test.html" aria-label="취향저격 딸기 품종 테스트 하러 가기">
-    <span class="pdeco" id="pdeco"></span>
-    <span class="pbd">Berry Code</span>
-    <p class="pt1">취향저격<br>딸기 품종<br>테스트</p>
-    <p class="sub">나랑 딱 맞는 우리 딸기, 어떤 품종일까?</p>
-    <div class="pgrid"><figure><img src="img/v/seolhyang.jpg" alt="설향 딸기"><figcaption><b>설향</b></figcaption></figure><figure><img src="img/v/jukhyang.jpg" alt="죽향 딸기"><figcaption><b>죽향</b></figcaption></figure><figure><img src="img/v/vitaberry.jpg" alt="비타베리 딸기"><figcaption><b>비타베리</b></figcaption></figure><figure><img src="img/v/kingsberry.jpg" alt="킹스베리 딸기"><figcaption><b>킹스베리</b></figcaption></figure><figure><img src="img/v/geumsil.jpg" alt="금실 딸기"><figcaption><b>금실</b></figcaption></figure><figure><img src="img/v/arihyang.jpg" alt="아리향 딸기"><figcaption><b>아리향</b></figcaption></figure></div>
-    <span class="pgo">시작하기</span>
-  </a>
-  <div class="ft" style="padding-block:40px">
-    <span class="pill">취향저격 딸기 품종 테스트</span>
-    <h2>여섯 가지 질문으로 찾는<br>나와 딱 맞는 우리 딸기</h2>
-    <div class="tags"><span>#딸기취향</span><span>#우리품종</span><span>#아리향</span></div>
-    <p class="fd">맛과 식감부터 먹는 법까지, 여섯 가지 질문에 답하면 나와 딱 맞는 우리 딸기와 즐기는 법을 알려 드려요.</p><a class="cta" href="test.html">테스트 하러 가기 →</a>
+<section class="scr" id="quiz">
+  <div class="deco" id="dQuiz"></div>
+  <div class="qw">
+    <span class="qn" id="qn">Question 1</span>
+    <h2 class="qt" id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="nav"><button type="button" class="nb" id="backBtn" aria-label="이전으로">‹</button><div class="bar"><i id="barI"></i><span id="barT">1 / 6</span></div></div>
   </div>
-</div></section>
+</section>
 
-<section class="band" id="enjoy"><div class="wrap">
-  <h2 class="sh"><em>Enjoy</em> the Green</h2>
-  <p class="swipe-hint">옆으로 넘겨 보세요 →</p>
-  <div class="two" id="two"></div>
-</div></section>
-
-<section class="band live" id="live"><div class="wrap">
-  <h2 class="sh"><em>Live</em> the Green</h2>
-  <p class="swipe-hint">옆으로 넘겨 보세요 →</p>
-  <div class="boxes" id="boxes"></div>
-</div></section>
-
-<section class="band" id="ev" style="padding-block:56px"><div class="wrap">
-  <div class="ev">
-    <a class="bn" href="#enjoy" style="background:#cfe9ff;color:#14324f"><span class="pill">AI 이삭이</span><small>2027년 2월</small><strong>이달의 영농 키워드</strong><small>고추·딸기 농사, 지금 챙길 일</small>
-      <svg viewBox="0 0 110 110" aria-hidden="true"><rect x="14" y="22" width="82" height="74" rx="10" fill="#fff"/><rect x="14" y="22" width="82" height="20" rx="10" fill="#3d7fc4"/><circle cx="38" cy="62" r="7" fill="#e0393e"/><circle cx="58" cy="62" r="7" fill="#2f8a5c"/><circle cx="78" cy="62" r="7" fill="#f2b632"/><circle cx="38" cy="82" r="7" fill="#cfe0f2"/><circle cx="58" cy="82" r="7" fill="#cfe0f2"/></svg></a>
-    <a class="bn" href="#test" style="background:#ffb07a;color:#3a1806"><span class="pill">독자참여 이벤트</span><small>나의 딸기 취향 인증 챌린지</small><strong>내 딸기 테스트 결과를<br>댓글로 남겨 주세요!</strong>
-      <svg viewBox="0 0 110 110" aria-hidden="true"><path d="M55 22c26 0 34 22 26 44-6 18-26 30-26 30S35 84 29 66c-8-22 0-44 26-44Z" fill="#e0393e"/><path d="M38 24 55 10l17 14-17 6Z" fill="#2f8a5c"/><g fill="#ffe08a"><circle cx="45" cy="48" r="3"/><circle cx="62" cy="44" r="3"/><circle cx="55" cy="62" r="3"/><circle cx="68" cy="66" r="3"/><circle cx="43" cy="70" r="3"/></g></svg></a>
+<section class="scr" id="res" aria-live="polite">
+  <div class="deco" id="dRes"></div>
+  <div class="rw">
+    <div class="card" id="rc"></div>
+    <div>
+      <div class="map"><h3>나의 딸기 취향 지도</h3><p id="mapP"></p><div class="fig"><svg id="radar"></svg></div></div>
+      <div class="vl" id="vl"></div>
+      <p class="credit">사진: 농촌진흥청 그린매거진(2020년 2월호, 설향·죽향·금실·킹스베리) · 농촌진흥청 사진마당(아리향) · 충청남도농업기술원(비타베리)</p>
+    </div>
   </div>
-  <p class="note">입찰 제안용 시안입니다. 기사 내용은 그린매거진 2027년 2월호 시안 원고를 바탕으로 했고, 이벤트는 예시입니다.</p>
-</div></section>
-
-<footer><div class="wrap">
-  <div class="fl"><b>농촌진흥청 그린매거진</b>(우)54875 전북특별자치도 전주시 덕진구 농생명로 300 농촌진흥청<br>Copyright © Rural Development Administration.</div>
-  <div class="sn" aria-label="소셜 미디어"><a href="#hd" style="background:#e62117">YT</a><a href="#hd" style="background:#c13584">IG</a><a href="#hd" style="background:#1877f2">f</a><a href="#hd" style="background:#03c75a">N</a></div>
-</div></footer>
+</section>
 
 <script>
 {
-const hero=document.getElementById('hero');
-
-
-/* 메인 영상: 양봉농가 홍보영상 0:39~1:23 구간을 잘라 넣은 hero.mp4 (반복 재생) */
-const hv=document.getElementById('hv');let paused=false;
-const onPlay=()=>hero.classList.add('has-video');hv.addEventListener('playing',onPlay);hv.addEventListener('loadeddata',onPlay);hv.addEventListener('error',()=>hero.classList.remove('has-video'));
-const pb=document.getElementById('pauseBtn');
-pb.onclick=()=>{paused=!paused;hero.classList.toggle('paused',paused);pb.textContent=paused?'▶ 영상 재생':'Ⅱ 영상 일시정지';try{paused?hv.pause():hv.play()}catch(_){}};
-
-const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>hero.offsetHeight-80);addEventListener('scroll',onS,{passive:true});onS();
-const root=document.documentElement;
-document.getElementById('bigBtn').onclick=e=>{const on=root.classList.toggle('big');e.currentTarget.setAttribute('aria-pressed',on)};
-document.getElementById('darkBtn').onclick=e=>{const dark=root.dataset.theme!=='dark'&&!(root.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);root.dataset.theme=dark?'dark':'light';e.currentTarget.setAttribute('aria-pressed',dark)};
-
-const sc=(bg,body)=>`<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="300" fill="${bg}"/>${body}</svg>`;
-const hexes=(c,list)=>list.map(([x,y,s])=>`<polygon transform="translate(${x} ${y}) scale(${s||1})" points="0,-36 31,-18 31,18 0,36 -31,18 -31,-18" fill="${c}"/>`).join('');
-const berry=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-26C20-26 26-8 20 8 14 22 0 30 0 30-14 22-20 8-26-8-20-26 0-26Z" fill="#e0393e"/><path d="M-12-24 0-34 12-24 0-20Z" fill="#2f8a5c"/><g fill="#ffe08a"><circle cx="-7" cy="-8" r="1.6"/><circle cx="6" cy="-10" r="1.6"/><circle cx="0" cy="4" r="1.6"/><circle cx="9" cy="6" r="1.6"/><circle cx="-9" cy="8" r="1.6"/></g></g>`;
-const bee=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="26" ry="18" fill="#f2b632"/><path d="M-7-17v34M7-16v32" stroke="#1b140b" stroke-width="8"/><ellipse cx="-5" cy="-22" rx="15" ry="9" fill="#fff" opacity=".8"/><circle cx="25" cy="-2" r="8" fill="#1b140b"/></g>`;
-const leaf=(x,y,r,c)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0-44C30-30 30 20 0 44-30 20-30-30 0-44Z" fill="${c}"/>`;
-const tall=[
-  [sc('#f2b632',hexes('#e09b1b',[[70,60],[140,60],[210,60],[105,122],[175,122],[245,122],[35,122],[70,184],[140,184],[210,184]])+bee(150,130,1.6)),'기술 직감','꿀벌응애 잡는 AI,<br>비전(BeeSion)',['#꿀벌응애','#AI진단','#BeeSion']],
-  [sc('#1f7a50',`<path d="M0 210 Q150 150 300 210V300H0Z" fill="#0f4a33"/>`+[50,110,170,230].map(x=>`<rect x="${x-20}" y="120" width="40" height="52" rx="4" fill="#f2b632"/><rect x="${x-25}" y="112" width="50" height="12" rx="3" fill="#c9840f"/>`).join('')+bee(220,70,.9)),'농가 체감','감으로 하던 양봉 방제,<br>AI ‘비전’으로 감 잡다!',['#실증농가','#스마트양봉']],
-  [sc('#f7d6d1',`<ellipse cx="150" cy="230" rx="130" ry="26" fill="#eeb9b1"/>`+[[110,170],[150,158],[190,170],[130,196],[172,196]].map(([x,y])=>berry(x,y,1.2)).join('')+bee(210,80,.9)),'식탁 실감','딸기 한 팩이<br>식탁에 오르기까지',['#꽃가루받이','#딸기','#장바구니']]
+const S='설향',K='킹스베리',J='죽향',G='금실',B='비타베리',A='아리향';
+const ORDER=[S,K,J,G,B,A];
+const COL={설향:'#d8323a',킹스베리:'#b3185a',죽향:'#7b4a2e',금실:'#a77a08',비타베리:'#d9700f',아리향:'#1f7a50'};
+const IMG={설향:'seolhyang',킹스베리:'kingsberry',죽향:'jukhyang',금실:'geumsil',비타베리:'vitaberry',아리향:'arihyang'};
+const V={
+  설향:['충남농업기술원 · 2005','과실이 크고 수확량이 많아 우리 딸기의 대표 품종이 됐다.','넉넉히 사서 우유와 함께 갈면 딸기우유 완성!'],
+  킹스베리:['충남농업기술원 논산딸기연구소 · 2016','일반 딸기의 2~3배 크기로, 과육이 부드럽고 과즙이 풍부하다.','쉽게 무르니 사 온 날 바로 먹자.'],
+  죽향:['담양군농업기술센터 · 2014','당도와 향이 뛰어나, 주요 품종 중 당도가 가장 높은 딸기로 꼽힌다.','아무것도 곁들이지 말고 그대로 한 알씩.'],
+  금실:['경남농업기술원 · 2016','설향보다 달고 단단해 해외 수출길에도 오른다.','꼬치에 꽂아 탕후루로 만들기 좋다.'],
+  비타베리:['충남농업기술원 딸기연구소 · 2019','비타민C가 100g당 77.1mg으로 설향보다 많고, 더 달고 단단하다.','껍질이 얇으니 살살 씻어 바로 먹자.'],
+  아리향:['농촌진흥청 국립원예특작과학원 · 2017','크고 단단한 새콤달콤 딸기. 4~5알이면 하루 비타민C를 채운다.','썰어서 샐러드에 올리면 입맛이 산다.']
+};
+const Q=[
+  ['딸기 한 알을 입에 쏙!<br>가장 반가운 맛은?',[['향긋하고 순한 단맛',{[S]:2,[K]:2}],['씹을수록 진한 단맛',{[J]:2,[G]:2}],['새콤달콤 상큼한 맛',{[A]:2,[B]:2}]]],
+  ['한 입 베어 물었을 때,<br>좋아하는 식감은?',[['부드럽고 촉촉하게',{[S]:2,[K]:1}],['아삭하고 단단하게',{[G]:1,[J]:1,[B]:1,[A]:1}],['큼직하게 한 입 가득',{[K]:2,[A]:1}]]],
+  ['딸기가 가장 당기는 순간은?',[['장 보고 와서 바로!',{[K]:1,[B]:1,[J]:1}],['두고두고 넉넉히 먹고 싶을 때',{[S]:1,[G]:2}],['피곤해서 충전이 필요할 때',{[A]:2,[B]:2}]]],
+  ['딸기, 어떻게 먹는 걸<br>좋아하나요?',[['아무것도 없이 그대로 한 알씩',{[J]:2,[B]:1}],['우유·요거트·샐러드와 곁들여서',{[S]:2,[A]:1}],['꼬치나 디저트로 변신시켜서',{[G]:2,[K]:1}]]],
+  ['딸기를 고를 때<br>가장 중요한 건?',[['무조건 달콤함!',{[J]:2,[G]:1}],['남다른 크기',{[K]:2,[A]:1}],['비타민 같은 영양',{[B]:2,[A]:1}],['넉넉한 양과 익숙한 맛',{[S]:2}]]],
+  ['지금 가장 끌리는 딸기는?',[['누구나 아는 국민 딸기',{[S]:2}],['해외에서도 통하는 실력파',{[G]:2}],['농촌진흥청이 직접 키운 딸기',{[A]:2}],['한 알만 먹어도 든든한 왕딸기',{[K]:2}]]]
 ];
-document.getElementById('tall').innerHTML=tall.map(([s,p,t,g])=>`<a class="tc" href="#feel">${s}<span class="pill">${p}</span><h3>${t}</h3><div class="tags">${g.map(x=>`<span>${x}</span>`).join('')}</div></a>`).join('');
+const FAM=[[S,K],[J,G],[A,B]];
+const MAX={};ORDER.forEach(v=>MAX[v]=Q.reduce((s,[,o])=>s+Math.max(...o.map(x=>x[1][v]||0)),0));
+const ans=[];let qi=0;
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
 
-const two=[
-  [sc('#dff1e6',leaf(90,150,-20,'#2f8a5c')+leaf(150,130,8,'#1f7a50')+leaf(210,150,34,'#2f8a5c')),'전지적 농업기술 시점','EP1. 배추 맞춤 육묘','농업기술을 만화로 따라가는 연재 첫 회'],
-  [sc('#fbe9d0',hexes('#e8a33a',[[90,110],[160,150],[230,110],[120,200,.8],[200,210,.8]])),'그 맛의 비하인드','MZ ‘떡지순례’ 부르는 쫄깃한 매력, 굳지 않는 떡','1,024번의 실험 끝에 2010년 개발한 기술'],
-  [sc('#fde7ea',berry(100,140,1.6)+berry(170,120,1.6)+berry(220,180,1.3)),'트렌드×그린','피부에 양보하지 마세요, 먹는 뷰티가 뜬다!','주스부터 젤리까지, 우리 농산물 이너뷰티'],
-  [sc('#e9f3dc',leaf(110,160,-30,'#5c9a2f')+`<circle cx="190" cy="130" r="44" fill="none" stroke="#2f5d17" stroke-width="10"/><path d="M222 162l36 36" stroke="#2f5d17" stroke-width="14" stroke-linecap="round"/>`),'숨은 농업과학 찾기','숨은 농업과학 찾기','그림 속 농업과학을 찾아보는 놀이 페이지'],
-  [sc('#e3eefb',`<circle cx="150" cy="150" r="70" fill="#fff"/><path d="M110 98q24 52 0 104M190 98q-24 52 0 104" stroke="#e0393e" stroke-width="5" fill="none" stroke-dasharray="8 6"/>`),'직관은 핑계고!','개막 전에 짜 두는 야구 푸드 & 로컬투어 리스트','9개 구장 명물과 구장 밖 우리 농산물'],
-  [sc('#fde3e3',berry(150,150,2.6)),'취향 저격 품종 찾기','당신의 딸기 취향은?!','세 글자 코드로 찾는 나만의 딸기']
-];
-document.getElementById('two').innerHTML=two.map(([s,p,t,d])=>`<a class="c" href="${p.startsWith('취향')?'#test':'#enjoy'}"><div class="im">${s}</div><span class="pill">${p}</span><h3>${t}</h3><p>${d}</p></a>`).join('');
+const POS=[[S,'6%','5%',0,-3,170],[J,'37%','13%',0,2,150],[B,'67%','5%',0,-2,160],[K,'6%',0,'5%',3,170],[G,'37%',0,'13%',-2,150],[A,'67%',0,'5%',2,160]];
+$('pics').innerHTML=POS.map(([n,t,l,r,rot,w])=>`<figure class="p" style="top:${t};${l?`left:${l}`:`right:${r}`};--r:${rot}deg;--w:${w}px"><img src="img/v/${IMG[n]}.jpg" alt="${n} 딸기"><figcaption><span class="tag">${n}</span></figcaption></figure>`).join('');
 
-const boxes=[
-  [sc('#efe2f7',leaf(100,160,-24,'#9a5cc4')+leaf(160,140,6,'#b07ad6')+leaf(215,165,30,'#9a5cc4')+`<circle cx="160" cy="210" r="16" fill="#f2b632"/>`),'치유농장','꽃이 진 계절에도 꽃차가 피어나는 서릿골 꽃 정원, 온유원'],
-  [sc('#fff1d6',`<circle cx="200" cy="110" r="46" fill="#f2b632"/><path d="M0 220 Q130 160 300 210V300H0Z" fill="#1f7a50"/><rect x="70" y="170" width="70" height="50" fill="#fff"/><path d="M62 172 105 140 148 172Z" fill="#e0393e"/>`),'귀농귀촌 스토리','농촌에 새 터를 잡은 사람들의 이야기'],
-  [sc('#e2f3ef',`<circle cx="150" cy="150" r="70" fill="#fff"/><path d="M118 152l22 22 44-48" stroke="#1f7a50" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),'그린 팩트체크!','알쏭달쏭한 농식품 상식, 자료로 따져 보기']
-];
-document.getElementById('boxes').innerHTML=boxes.map(([s,p,t])=>`<a class="box" href="#live"><div class="im">${s}</div><span class="pill">${p}</span><h3>${t}</h3></a>`).join('');
 
-}
-</script>
-<script>
-{/* decorative shapes for the test feature, same set as test.html */
+/* decorative shapes, drawn here (original, not traced) */
 const C={y:'#f3bc3e',b:'#3b79dd',g:'#53b987',r:'#ec6250',m:'#d3a3a6'};
 const pol=(f,n=180)=>{let d='';for(let i=0;i<n;i++){const t=i/n*Math.PI*2,r=f(t);d+=(i?'L':'M')+(Math.sin(t)*r).toFixed(1)+','+(-Math.cos(t)*r).toFixed(1)}return d+'Z'};
 const SH={
- star:c=>`<path fill="${c}" d="${(()=>{let d='';for(let i=0;i<16;i++){const t=i/16*Math.PI*2,r=i%2?13:50;d+=(i?'L':'M')+(Math.sin(t)*r).toFixed(1)+','+(-Math.cos(t)*r).toFixed(1)}return d+'Z'})()}"/>`,
- sparkle:c=>`<path fill="${c}" d="M0,-50Q7,-7 50,0Q7,7 0,50Q-7,7 -50,0Q-7,-7 0,-50Z"/>`,
- dart:c=>`<path fill="${c}" d="M0,-16Q4,-4 50,0Q4,4 0,16Q-4,4 -50,0Q-4,-4 0,-16Z"/>`,
- flower:c=>`<path fill="${c}" d="${pol(t=>50*(.58+.42*Math.abs(Math.cos(4*t))**.7))}"/>`,
- ring:c=>`<path fill="${c}" fill-rule="evenodd" d="${pol(t=>50*(.66+.34*Math.abs(Math.cos(2.5*t))**.6))}M0,-19A19,19 0 1 1 0,19A19,19 0 1 1 0,-19Z"/>`,
- cloud:c=>`<path fill="${c}" d="${pol(t=>50*(.86+.14*Math.abs(Math.sin(5.5*t))),240)}"/>`,
- burst:c=>`<path fill="${c}" d="${(()=>{let d='';const n=26;for(let i=0;i<n;i++){const t=i/n*Math.PI*2,r=(i%2?40:50)*(1+.07*Math.sin(i*2.3));d+=(i?'L':'M')+(Math.sin(t)*r*1.25).toFixed(1)+','+(-Math.cos(t)*r*.8).toFixed(1)}return d+'Z'})()}"/>`,
- squig:c=>`<path fill="none" stroke="${c}" stroke-width="15" stroke-linecap="round" d="M-8,-44c26,0 26,18 0,18c-26,0 -26,18 0,18c26,0 26,18 0,18c-26,0 -26,18 0,18"/>`
+  star:c=>`<path fill="${c}" d="${(()=>{let d='';for(let i=0;i<16;i++){const t=i/16*Math.PI*2,r=i%2?13:50;d+=(i?'L':'M')+(Math.sin(t)*r).toFixed(1)+','+(-Math.cos(t)*r).toFixed(1)}return d+'Z'})()}"/>`,
+  sparkle:c=>`<path fill="${c}" d="M0,-50Q7,-7 50,0Q7,7 0,50Q-7,7 -50,0Q-7,-7 0,-50Z"/>`,
+  dart:c=>`<path fill="${c}" d="M0,-16Q4,-4 50,0Q4,4 0,16Q-4,4 -50,0Q-4,-4 0,-16Z"/>`,
+  flower:c=>`<path fill="${c}" d="${pol(t=>50*(.58+.42*Math.abs(Math.cos(4*t))**.7))}"/>`,
+  ring:c=>`<path fill="${c}" fill-rule="evenodd" d="${pol(t=>50*(.66+.34*Math.abs(Math.cos(2.5*t))**.6))}M0,-19A19,19 0 1 1 0,19A19,19 0 1 1 0,-19Z"/>`,
+  cloud:c=>`<path fill="${c}" d="${pol(t=>50*(.86+.14*Math.abs(Math.sin(5.5*t))),240)}"/>`,
+  burst:c=>`<path fill="${c}" d="${(()=>{let d='';const n=26;for(let i=0;i<n;i++){const t=i/n*Math.PI*2,r=(i%2?40:50)*(1+.07*Math.sin(i*2.3));d+=(i?'L':'M')+(Math.sin(t)*r*1.25).toFixed(1)+','+(-Math.cos(t)*r*.8).toFixed(1)}return d+'Z'})()}"/>`,
+  squig:c=>`<path fill="none" stroke="${c}" stroke-width="15" stroke-linecap="round" d="M-8,-44c26,0 26,18 0,18c-26,0 -26,18 0,18c26,0 26,18 0,18c-26,0 -26,18 0,18"/>`
 };
-const put=(id,list)=>{const el=document.getElementById(id);if(el)el.innerHTML=list.map(([k,c,pos,s,r=0])=>`<span class="dz" style="position:absolute;${pos};width:${s}px;height:${s}px;transform:rotate(${r}deg)"><svg viewBox="-50 -50 100 100" aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible">${SH[k](C[c])}</svg></span>`).join('')};
-put('pdeco',[['cloud','y','left:-40px;top:-30px',120],['star','b','right:22px;top:40px',30],['sparkle','r','left:30px;top:118px',20],['burst','g','right:-40px;bottom:-30px',110]]);
-put('fdeco',[['flower','g','right:6%;top:12%',70],['sparkle','y','right:22%;top:6%',30],['ring','m','right:4%;bottom:10%',90,10],['dart','r','left:40%;bottom:8%',90,-30],['squig','b','right:30%;bottom:16%',44,90]]);
+const put=(id,list)=>{$(id).innerHTML=list.map(([k,c,pos,s,r=0,cls='',sm=.6])=>`<span class="sh ${cls}" style="${pos};--s:${s}px;--s0:${s}px;--sm:${sm};--r:${r}deg"><svg viewBox="-50 -50 100 100" aria-hidden="true">${SH[k](C[c])}</svg></span>`).join('')};
+put('dStart',[
+  ['cloud','y','left:-70px;top:-60px',240,0,'',.55],
+  ['star','b','left:calc(50% - 335px);top:13%',58,0,'spin dh'],
+  ['dart','r','left:calc(50% - 330px);top:79%',90,-28,'dh'],
+  ['flower','g','left:calc(50% - 640px);top:40%',80,0,'bob dh'],
+  ['sparkle','r','right:calc(50% - 300px);top:22%',40,0,'dh'],
+  ['ring','m','right:calc(50% - 650px);top:30%',90,12,'dh'],
+  ['burst','g','right:-50px;bottom:-40px',230,-8,'',.55],
+  ['squig','m','left:calc(50% - 310px);top:60%',50,90,'dh'],
+  ['sparkle','y','right:calc(50% - 310px);bottom:14%',34,0,'bob dh'],
+  ['dart','y','right:calc(50% - 330px);top:58%',70,-60,'dh'],
+  ['cloud','b','left:-60px;bottom:-80px',190,0,'dh']
+]);
+put('dQuiz',[
+  ['cloud','y','left:-80px;top:-70px',260,0,'',.6],
+  ['star','b','right:12%;top:12%',70,0,'spin dh'],
+  ['dart','r','left:8%;top:52%',130,-30,'dh'],
+  ['flower','g','left:12%;bottom:8%',100,0,'bob',.6],
+  ['ring','m','right:6%;bottom:16%',130,10,'',.55],
+  ['squig','g','right:20%;top:42%',56,0,'dh'],
+  ['sparkle','r','left:22%;top:18%',40,0,'dh'],
+  ['burst','r','right:-70px;bottom:-60px',200,0,'dh']
+]);
+put('dRes',[
+  ['star','b','left:3%;top:4%',60,0,'spin',.7],
+  ['sparkle','y','right:3%;top:18%',46,0,'bob',.8],
+  ['flower','g','left:-40px;bottom:6%',140,0,'',.6],
+  ['cloud','m','right:-60px;bottom:-60px',200,0,'',.6],
+  ['dart','r','left:3%;top:52%',110,-40,'dh']
+]);
+const renderQ=()=>{
+  const [t,o]=Q[qi];
+  $('qn').textContent=`Question ${qi+1}`;$('qt').innerHTML=t;
+  $('opts').innerHTML=o.map(([x],j)=>`<button type="button" class="opt${ans[qi]===j?' sel':''}" id="opt${j}" data-j="${j}"><span class="ck"><svg viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span>${x}</span></button>`).join('');
+  $('barT').textContent=`${qi+1} / ${Q.length}`;$('barI').style.width=`${(qi+1)/Q.length*100}%`;
+};
+const score=()=>{const sc={};ORDER.forEach(v=>sc[v]=0);ans.forEach((j,i)=>{const w=Q[i][1][j][1];for(const v in w)sc[v]+=w[v]});return sc};
+const winner=sc=>{const m=Math.max(...ORDER.map(v=>sc[v]));let top=ORDER.filter(v=>sc[v]===m);const f=top.filter(v=>FAM[ans[0]].includes(v));return (f.length?f:top)[0]};
+const ang=i=>(-90+i*60)*Math.PI/180;
+const drawRadar=(sc,win)=>{
+  const svg=$('radar'),W=svg.clientWidth||420,H=svg.clientHeight||380,cx=W/2,cy=H/2+6,R=Math.min(W,H)/2-50;
+  const pt=(i,r)=>[cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r];
+  const ring=k=>ORDER.map((_,i)=>pt(i,R*k).join(',')).join(' ');
+  let s=[1,.75,.5,.25].map(k=>`<polygon points="${ring(k)}" fill="${k===1?'#fff6f8':'none'}" stroke="#f1cfd6" stroke-width="${k===1?2:1}"/>`).join('');
+  s+=ORDER.map((_,i)=>{const [x,y]=pt(i,R);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#f4dde2"/>`}).join('');
+  const mine=ORDER.map((v,i)=>pt(i,R*Math.max(.08,sc[v]/MAX[v])).join(',')).join(' ');
+  s+=`<polygon points="${mine}" fill="rgba(229,56,63,.2)" stroke="#e5383f" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=ORDER.map((v,i)=>{const [x,y]=pt(i,R*Math.max(.08,sc[v]/MAX[v])),[lx,ly]=pt(i,R+26),me=v===win;return `<circle cx="${x}" cy="${y}" r="${me?7:4}" fill="${COL[v]}" stroke="#fff" stroke-width="2"/><text x="${lx}" y="${ly+5}" text-anchor="middle" fill="${COL[v]}"${me?' style="font-size:18px"':''}>${v}</text>`}).join('');
+  svg.innerHTML=s;
+};
+const renderRes=()=>{
+  const sc=score(),n=winner(sc),d=V[n];
+  const rest=ORDER.filter(v=>v!==n).sort((a,b)=>sc[b]/MAX[b]-sc[a]/MAX[a]);
+  $('rc').innerHTML=`<div class="ban"><img src="img/v/${IMG[n]}_w.jpg" alt="${n} 딸기"></div><div class="rb"><p class="rk">나와 꼭 맞는 우리 딸기는</p><h2 class="rn"><span>${n}</span>${n===A?'<em class="rda">농촌진흥청 개발</em>':''}</h2><span class="org">${d[0]}</span><p class="rd">${d[1]}</p><div class="tip"><b>이렇게 즐겨요</b>${d[2]}</div><p class="second">아깝게 2위는 <b>${rest[0]}</b>, 3위는 <b>${rest[1]}</b>예요.</p><div class="acts"><button type="button" class="btn dk" id="againBtn">다시 하기</button><button type="button" class="btn" id="copyBtn">결과 복사하기</button></div></div>`;
+  $('mapP').textContent=`여섯 가지 질문에 답한 내 취향을 그려 봤어요. 가장 크게 뻗은 쪽이 ‘${n}’이에요.`;
+  $('vl').innerHTML=ORDER.map(v=>`<div class="${v===n?'me':''}"><img src="img/v/${IMG[v]}.jpg" alt="">${v}<small>${Math.round(sc[v]/MAX[v]*100)}% 일치</small></div>`).join('');
+  show('res');drawRadar(sc,n);
+  $('againBtn').onclick=()=>{ans.length=0;qi=0;show('start');$('goBtn').focus()};
+  $('copyBtn').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`[그린매거진 취향저격 딸기 품종 테스트] 나와 꼭 맞는 우리 딸기는 ‘${n}’! ${d[2]}`);b.textContent='복사했어요!'}catch(_){b.textContent='복사할 수 없어요'}setTimeout(()=>b.textContent='결과 복사하기',1800)};
+  const ro=new ResizeObserver(()=>drawRadar(sc,n));ro.observe($('radar'));
+};
+$('goBtn').onclick=()=>{ans.length=0;qi=0;show('quiz');renderQ()};
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  ans[qi]=+b.dataset.j;ans.length=qi+1;
+  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b));
+  setTimeout(()=>{if(qi<Q.length-1){qi++;renderQ()}else renderRes()},380);
+});
+$('backBtn').onclick=()=>{if(qi===0){ans.length=0;show('start');return}qi--;ans.length=qi;renderQ()};
 }
-</script>
-<script>
-{const m=document.getElementById('mnav'),b=document.getElementById('mBtn'),x=document.getElementById('mClose');
-const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)x.focus();else b.focus()};
-b.onclick=()=>set(true);x.onclick=()=>set(false);
-m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false);document.body.style.overflow=''}));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))set(false)});}
 </script>
 </body>
 </html>
