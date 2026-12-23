@@ -1,0 +1,8 @@
+.webzine-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(18px,3vw,42px);min-height:72px;padding:12px clamp(18px,4vw,64px);background:#fff;border-bottom:1px solid #e4ebe5;color:#204733;font-family:BSans,"Noto Sans KR",system-ui,sans-serif}
+.webzine-nav a{text-decoration:none;white-space:nowrap}
+.webzine-nav a:hover{color:#168451}
+.webzine-nav a:focus-visible{outline:3px solid #168451;outline-offset:4px}
+.webzine-nav__brand{flex:none;font-size:22px;font-weight:900;letter-spacing:-.06em}
+.webzine-nav__links{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,34px);flex:1;font-size:15px;font-weight:750}
+.webzine-nav__issue{flex:none;border:1px solid #a6bdad;padding:9px 13px;font-size:13px;font-weight:650}
+@media(max-width:800px){.webzine-nav{flex-wrap:wrap;gap:8px 15px;padding:11px 16px}.webzine-nav__brand{font-size:19px}.webzine-nav__issue{margin-left:auto;padding:6px 9px;font-size:12px}.webzine-nav__links{order:3;justify-content:flex-start;width:100%;flex:none;gap:22px;overflow-x:auto;padding:7px 0 3px;font-size:13px;scrollbar-width:thin}}
